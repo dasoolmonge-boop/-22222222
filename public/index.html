@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NOIR HOOKAH — Бронирование</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div class="noise-bg"></div>
+    <div class="hookah-bg">
+      <div class="hookah hookah-left">
+        <span class="smoke smoke-1"></span>
+        <span class="smoke smoke-2"></span>
+        <span class="smoke smoke-3"></span>
+      </div>
+      <div class="hookah hookah-center">
+        <span class="smoke smoke-1"></span>
+        <span class="smoke smoke-2"></span>
+        <span class="smoke smoke-3"></span>
+      </div>
+      <div class="hookah hookah-right">
+        <span class="smoke smoke-1"></span>
+        <span class="smoke smoke-2"></span>
+        <span class="smoke smoke-3"></span>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="logo-mark">NOIR</span>
+          <span class="logo-sub">HOOKAH LOUNGE</span>
+        </div>
+        <nav class="nav">
+          <a href="#about">О нас</a>
+          <a href="#booking">Бронь</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a class="admin-link" href="admin.html">Админ</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <h1>Современная кальяная с атмосферой ночного города</h1>
+            <p>
+              Авторские кальяны, мягкий свет неона и отборный плейлист. Забронируйте столик онлайн
+              — мы подготовим идеальное место к вашему приходу.
+            </p>
+
+            <div class="hall-map">
+              <div class="hall-map-header">
+                <span>3D схема зала</span>
+                <small>Нажмите на столик, чтобы перейти к брони</small>
+              </div>
+              <div class="hall-map-stage">
+                <div class="hall-row">
+                  <div class="hall-table hall-table-vip" data-table-id="1">VIP 1</div>
+                  <div class="hall-table hall-table-vip" data-table-id="2">VIP 2</div>
+                </div>
+                <div class="hall-row hall-row-wide">
+                  <div class="hall-table hall-table-lounge" data-table-id="3">Лаунж 1</div>
+                  <div class="hall-table hall-table-lounge" data-table-id="4">Лаунж 2</div>
+                </div>
+                <div class="hall-row hall-row-bar">
+                  <div class="hall-table hall-table-bar" data-table-id="5">Бар</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-tags">
+              <span>#deep&nbsp;house</span>
+              <span>#signature&nbsp;mixes</span>
+              <span>#late&nbsp;night</span>
+            </div>
+          </div>
+          <div class="hero-card" id="booking">
+            <h2>Забронировать столик</h2>
+            <form id="booking-form">
+              <div class="field">
+                <label>Имя *</label>
+                <input type="text" name="name" required placeholder="Ваше имя" />
+              </div>
+              <div class="field">
+                <label>Телефон *</label>
+                <input type="tel" name="phone" required placeholder="+7" />
+              </div>
+              <div class="field field-inline">
+                <div>
+                  <label>Дата *</label>
+                  <input type="date" name="date" required />
+                </div>
+                <div>
+                  <label>Время *</label>
+                  <input type="time" name="time" required />
+                </div>
+              </div>
+              <div class="field field-inline">
+                <div>
+                  <label>Длительность</label>
+                  <select name="durationMinutes">
+                    <option value="90">1.5 часа</option>
+                    <option value="120">2 часа</option>
+                    <option value="180">3 часа</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Гостей *</label>
+                  <input type="number" name="people" min="1" max="10" value="2" required />
+                </div>
+              </div>
+              <div class="field">
+                <label>Столик *</label>
+                <select name="tableId" id="table-select" required>
+                  <option value="">Загрузка...</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Пожелания</label>
+                <textarea name="comment" rows="2" placeholder="Например: ближе к окну, потише, отметить др и т.п."></textarea>
+              </div>
+              <button type="submit" class="btn-primary">Забронировать</button>
+              <div id="booking-message" class="form-message"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container section-inner split">
+          <div>
+            <h2>Атмосфера, которую сложно забыть</h2>
+            <p>
+              Мы вдохновлялись эстетикой ночных мегаполисов: глубокие оттенки, неоновая подсветка,
+              минимализм и комфорт. У нас — качественный табак, внимательный сервис и музыка,
+              которая создаёт настроение, а не мешает общению.
+            </p>
+            <div class="features">
+              <div class="feature">
+                <span class="feature-label">15+ авторских миксов</span>
+              </div>
+              <div class="feature">
+                <span class="feature-label">Зоны VIP и лаунж</span>
+              </div>
+              <div class="feature">
+                <span class="feature-label">Плейлист от резидентов</span>
+              </div>
+              <div class="feature">
+                <span class="feature-label">Настольные игры, PS5</span>
+              </div>
+            </div>
+          </div>
+          <div class="status-card">
+            <h3>Статус столиков сегодня</h3>
+            <div class="legend">
+              <span><span class="dot free"></span> свободен</span>
+              <span><span class="dot reserved"></span> забронирован</span>
+              <span><span class="dot occupied"></span> занят</span>
+            </div>
+            <div id="tables-status" class="tables-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="gallery">
+        <div class="container">
+          <h2>Ночной вайб NOIR</h2>
+          <div class="gallery-grid">
+            <div class="gallery-item gradient-1">
+              <span>Неоновый бар</span>
+            </div>
+            <div class="gallery-item gradient-2">
+              <span>VIP‑зона</span>
+            </div>
+            <div class="gallery-item gradient-3">
+              <span>Лаунж‑посадка</span>
+            </div>
+            <div class="gallery-item gradient-4">
+              <span>Авторские подачи</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contacts">
+        <div class="container section-inner split">
+          <div>
+            <h2>Как нас найти</h2>
+            <p>г. Ваш Город, Ул. Примерная, 10 • Ежедневно с 18:00 до 03:00</p>
+            <p>Телефон для брони: <a href="tel:+79990000000">+7 (999) 000‑00‑00</a></p>
+            <div class="socials">
+              <a href="#">Telegram</a>
+              <a href="#">Instagram*</a>
+              <a href="#">VK</a>
+            </div>
+          </div>
+          <div class="map-placeholder">
+            <span>Здесь может быть карта с локацией</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>© NOIR HOOKAH, <span id="year"></span></span>
+        <span>18+ Курение вредит вашему здоровью</span>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>NOIR HOOKAH — Админ-панель</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-body">
+    <div class="noise-bg"></div>
+    <div class="hookah-bg">
+      <div class="hookah hookah-left">
+        <span class="smoke smoke-1"></span>
+        <span class="smoke smoke-2"></span>
+        <span class="smoke smoke-3"></span>
+      </div>
+      <div class="hookah hookah-center">
+        <span class="smoke smoke-1"></span>
+        <span class="smoke smoke-2"></span>
+        <span class="smoke smoke-3"></span>
+      </div>
+      <div class="hookah hookah-right">
+        <span class="smoke smoke-1"></span>
+        <span class="smoke smoke-2"></span>
+        <span class="smoke smoke-3"></span>
+      </div>
+    </div>
+    <header class="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="logo-mark">NOIR</span>
+          <span class="logo-sub">ADMIN</span>
+        </div>
+        <nav class="nav">
+          <a href="index.html">На сайт</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container admin-layout">
+        <section class="admin-panel">
+          <h1>Управление залом</h1>
+          <div class="field field-inline admin-filters">
+            <div>
+              <label>Дата</label>
+              <input type="date" id="admin-date" />
+            </div>
+            <div>
+              <label>Быстрый фильтр</label>
+              <select id="admin-filter">
+                <option value="all">Все</option>
+                <option value="current">Текущие брони</option>
+                <option value="future">Будущие</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="admin-columns">
+            <div>
+              <h2>Столики</h2>
+              <div class="legend">
+                <span><span class="dot free"></span> свободен</span>
+                <span><span class="dot reserved"></span> забронирован</span>
+                <span><span class="dot occupied"></span> занят</span>
+              </div>
+              <div id="admin-tables" class="tables-grid admin-tables-grid"></div>
+            </div>
+
+            <div>
+              <h2>Брони на выбранную дату</h2>
+              <div id="admin-reservations" class="reservations-list empty-state">
+                <span>Выберите дату для просмотра броней.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="reservation-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Детали брони</h3>
+          <button class="modal-close" data-modal-close>&times;</button>
+        </div>
+        <div class="modal-body" id="reservation-details"></div>
+        <div class="modal-footer">
+          <button id="delete-reservation" class="btn-secondary danger">Отменить бронь</button>
+          <button class="btn-primary" data-modal-close>Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
+
